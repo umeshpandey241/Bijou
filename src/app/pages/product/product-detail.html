@@ -1,0 +1,36 @@
+<div class="product-page">
+
+  @if (isLoading()) {
+    <div class="page-loader">
+      <div class="loader-ring"></div>
+    </div>
+  }
+
+  @if (!isLoading() && notFound()) {
+    <div class="not-found text-center py-5">
+      <h2>Product not found</h2>
+      <a routerLink="/collections" class="btn-back mt-3">Back to Collections</a>
+    </div>
+  }
+
+  @if (!isLoading() && product(); as p) {
+    <div class="container py-5">
+      <!-- Main grid -->
+      <div class="row g-5 mb-5">
+        <div class="col-lg-6">
+          <app-product-gallery [images]="p.images" [productName]="p.name" />
+        </div>
+        <div class="col-lg-6">
+          <app-product-info [product]="p" />
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <app-product-reviews [productId]="p.id" [avgRating]="p.rating" [reviewCount]="p.reviewCount" />
+
+      <!-- Related -->
+      <app-related-products [currentProductId]="p.id" [category]="p.category" />
+    </div>
+  }
+
+</div>

@@ -1,0 +1,149 @@
+<div class="contact-page">
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <div class="hero-content text-center">
+      <p class="hero-eyebrow">Reach Out</p>
+      <h1 class="hero-title">Get In Touch</h1>
+      <p class="hero-sub">We'd love to hear from you. Our team responds within 24 hours.</p>
+    </div>
+  </section>
+
+  <div class="container py-6">
+    <div class="row g-5">
+
+      <!-- Left: Form -->
+      <div class="col-lg-7">
+        <p class="section-eyebrow">Send a Message</p>
+        <h2 class="section-title">We're Listening</h2>
+        <div class="divider mb-5"></div>
+
+        @if (submitted()) {
+          <div class="success-box">
+            <span class="success-icon">✓</span>
+            <div>
+              <h5>Message Sent!</h5>
+              <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+            </div>
+          </div>
+        }
+
+        @if (!submitted()) {
+          <form class="contact-form" (ngSubmit)="onSubmit()" #contactFormRef="ngForm">
+
+            <!-- Name Row -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label-bijou">First Name <span>*</span></label>
+                <input type="text" class="input-bijou" [(ngModel)]="form.firstName" name="firstName" placeholder="Isabelle" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-bijou">Last Name</label>
+                <input type="text" class="input-bijou" [(ngModel)]="form.lastName" name="lastName" placeholder="Laurent">
+              </div>
+            </div>
+
+            <!-- Email + Phone -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label-bijou">Email Address <span>*</span></label>
+                <input type="email" class="input-bijou" [(ngModel)]="form.email" name="email" placeholder="you@example.com" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-bijou">Phone (optional)</label>
+                <input type="tel" class="input-bijou" [(ngModel)]="form.phone" name="phone" placeholder="+1 (212) 555-0000">
+              </div>
+            </div>
+
+            <!-- Subject -->
+            <div class="mb-3">
+              <label class="form-label-bijou">Subject <span>*</span></label>
+              <select class="input-bijou" [(ngModel)]="form.subject" name="subject" required>
+                <option value="" disabled selected>Select a topic…</option>
+                @for (s of subjects; track s) {
+                  <option [value]="s">{{ s }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="mb-4">
+              <label class="form-label-bijou">Message <span>*</span></label>
+              <textarea class="input-bijou" [(ngModel)]="form.message" name="message"
+                rows="5" placeholder="Tell us how we can help…" required></textarea>
+            </div>
+
+            @if (error()) {
+              <p class="error-msg mb-3">{{ error() }}</p>
+            }
+
+            <button type="submit" class="btn-submit" [disabled]="submitting()">
+              @if (submitting()) {
+                <span class="spinner"></span> Sending…
+              } @else {
+                Send Message
+              }
+            </button>
+
+          </form>
+        }
+      </div>
+
+      <!-- Right: Info + Locations -->
+      <div class="col-lg-5">
+
+        <!-- Quick info -->
+        <div class="info-block mb-5">
+          <p class="section-eyebrow">Contact Info</p>
+          <div class="info-item">
+            <span class="info-icon">✉</span>
+            <div>
+              <p class="info-label">Email</p>
+              <a href="mailto:hello@bijou.com" class="info-value">hello&#64;bijou.com</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">☎</span>
+            <div>
+              <p class="info-label">Phone</p>
+              <a href="tel:+12125550192" class="info-value">+1 (212) 555-0192</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">◷</span>
+            <div>
+              <p class="info-label">Hours</p>
+              <p class="info-value">Mon – Fri: 9am – 6pm EST</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store Locations -->
+        <p class="section-eyebrow">Our Stores</p>
+        <h3 class="section-title-sm mb-4">Find Us In Person</h3>
+
+        <div class="locations-list">
+          @for (loc of locations(); track loc.id) {
+            <div class="location-card">
+              <div class="loc-header">
+                <h5 class="loc-city">{{ loc.city }}</h5>
+                <a [href]="loc.mapUrl" target="_blank" class="map-link">View Map →</a>
+              </div>
+              <p class="loc-address">{{ loc.address }}</p>
+              <div class="loc-row">
+                <a [href]="'tel:' + loc.phone" class="loc-link">{{ loc.phone }}</a>
+              </div>
+              <div class="loc-hours mt-2">
+                @for (h of loc.hours; track h) {
+                  <p class="hour-line">{{ h }}</p>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

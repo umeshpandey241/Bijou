@@ -1,0 +1,64 @@
+<section class="featured-section py-5">
+  <div class="container">
+
+    <div class="section-header text-center mb-5">
+      <p class="eyebrow">Handpicked</p>
+      <h2 class="section-title">Featured Pieces</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="row g-4">
+      @for (product of products(); track product.id) {
+        <div class="col-6 col-md-3">
+          <div class="product-card">
+
+            <a [routerLink]="['/products', getSlug(product.name)]" class="img-link">
+              <div class="product-img-wrap">
+                <img [src]="product.image" [alt]="product.name" loading="lazy" class="product-img">
+
+                @if (product.badge) {
+                  <span class="product-badge" [class.badge-sale]="product.isSale">
+                    {{ product.badge }}
+                  </span>
+                }
+
+                <div class="product-hover-actions">
+                  <button class="icon-btn" title="Wishlist" (click)="$event.preventDefault()">♡</button>
+                  <a [routerLink]="['/products', getSlug(product.name)]" class="btn-cart" (click)="$event.stopPropagation()">View Details</a>
+                  <button class="icon-btn" title="Quick View" (click)="$event.preventDefault()">⊕</button>
+                </div>
+              </div>
+            </a>
+
+            <div class="product-info mt-3">
+              <p class="product-category">{{ product.category }}</p>
+              <h6 class="product-name">
+                <a [routerLink]="['/products', getSlug(product.name)]" class="name-link">{{ product.name }}</a>
+              </h6>
+
+              <div class="product-stars mb-1">
+                @for (star of getStars(product.rating); track $index) {
+                  <span class="star" [class.filled]="star === 1">★</span>
+                }
+                <span class="review-count">({{ product.reviewCount }})</span>
+              </div>
+
+              <div class="product-price">
+                @if (product.originalPrice) {
+                  <span class="price-old">${{ product.originalPrice }}</span>
+                }
+                <span class="price-now">${{ product.price }}</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/collections" class="btn-view-all">View All Pieces</a>
+    </div>
+
+  </div>
+</section>

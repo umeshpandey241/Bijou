@@ -1,0 +1,32 @@
+<section class="collections-section py-5">
+  <div class="container">
+
+    <div class="section-header text-center mb-5">
+      <p class="eyebrow">Curated For You</p>
+      <h2 class="section-title">Shop By Collection</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="row g-4">
+      @for (col of collections(); track col.id) {
+        <div class="col-md-4">
+          <div class="collection-card">
+            <div class="img-wrap">
+              <img [src]="col.imageUrl" [alt]="col.name" loading="lazy" class="col-img">
+              <div class="img-overlay">
+                <a [routerLink]="['/collections', col.slug]" class="btn-overlay">
+                  View All {{ col.itemCount }} Pieces
+                </a>
+              </div>
+            </div>
+            <div class="card-body text-center mt-3">
+              <h5 class="col-name">{{ col.name }}</h5>
+              <p class="col-desc">{{ col.description }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

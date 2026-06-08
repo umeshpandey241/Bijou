@@ -1,0 +1,34 @@
+<section class="related-section py-5">
+  <div class="section-header text-center mb-5">
+    <p class="eyebrow">You May Also Like</p>
+    <h2 class="section-title">Related Pieces</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="row g-4">
+    @for (product of related(); track product.id) {
+      <div class="col-6 col-md-3">
+        <a [routerLink]="['/products', product.slug]" class="product-link">
+          <div class="rel-card">
+            <div class="rel-img-wrap">
+              <img [src]="product.image" [alt]="product.name" loading="lazy" class="rel-img">
+              @if (product.badge) {
+                <span class="rel-badge" [class.sale]="product.isSale">{{ product.badge }}</span>
+              }
+            </div>
+            <div class="rel-info mt-2">
+              <p class="rel-category">{{ product.category }}</p>
+              <h6 class="rel-name">{{ product.name }}</h6>
+              <div class="rel-stars mb-1">
+                @for (s of getStars(product.rating); track $index) {
+                  <span class="star" [class.filled]="s === 1">★</span>
+                }
+              </div>
+              <p class="rel-price">${{ product.price }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+</section>

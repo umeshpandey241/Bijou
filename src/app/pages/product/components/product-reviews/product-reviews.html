@@ -1,0 +1,42 @@
+<section class="reviews-section">
+  <div class="reviews-header">
+    <h3 class="reviews-title">Customer Reviews</h3>
+    <div class="avg-rating">
+      <div class="big-score">{{ avgRating }}<span>/5</span></div>
+      <div>
+        <div class="star-row">
+          @for (s of stars(); track $index) {
+            <span class="star" [class.filled]="s === 1">★</span>
+          }
+        </div>
+        <p class="based-on">Based on {{ reviewCount }} reviews</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-list">
+    @for (r of reviews(); track r.id) {
+      <div class="review-card">
+        <div class="reviewer">
+          <img [src]="r.avatar" [alt]="r.author" class="avatar" loading="lazy">
+          <div>
+            <p class="reviewer-name">{{ r.author }}</p>
+            <div class="d-flex align-items-center gap-2">
+              <div class="star-row-sm">
+                @for (s of getStars(r.rating); track $index) {
+                  <span class="star-sm" [class.filled]="s === 1">★</span>
+                }
+              </div>
+              @if (r.verified) {
+                <span class="verified-badge">✓ Verified</span>
+              }
+            </div>
+          </div>
+          <span class="review-date ms-auto">{{ r.date }}</span>
+        </div>
+        <h5 class="review-title">{{ r.title }}</h5>
+        <p class="review-body">{{ r.body }}</p>
+      </div>
+    }
+  </div>
+</section>
