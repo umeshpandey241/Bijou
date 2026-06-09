@@ -1,0 +1,61 @@
+<aside class="filter-panel">
+
+  <!-- Mobile toggle -->
+  <button class="mobile-filter-toggle d-lg-none" (click)="mobileOpen.set(!mobileOpen())">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"/>
+    </svg>
+    Filters & Sort
+    @if (mobileOpen()) { <span>✕</span> } @else { <span>▾</span> }
+  </button>
+
+  <div class="filter-body" [class.mobile-visible]="mobileOpen()">
+
+    <!-- Search within -->
+    <div class="filter-section">
+      <label class="filter-heading">Search</label>
+      <div class="search-wrap">
+        <input type="text" class="filter-search" placeholder="Search pieces…"
+          [value]="searchQuery()" (input)="setSearch($any($event.target).value)">
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="filter-section">
+      <label class="filter-heading">Category</label>
+      <div class="cat-list">
+        @for (cat of ['All', ...categories]; track cat) {
+          <button class="cat-btn" [class.active]="activeCategory() === cat" (click)="setCategory(cat)">
+            {{ cat }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Sort -->
+    <div class="filter-section">
+      <label class="filter-heading">Sort By</label>
+      <div class="sort-list">
+        @for (opt of sortOptions; track opt.value) {
+          <button class="sort-btn" [class.active]="sortBy() === opt.value" (click)="setSort(opt.value)">
+            {{ opt.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Price range -->
+    <div class="filter-section">
+      <label class="filter-heading">Max Price: <span class="price-val">${{ priceMax() }}</span></label>
+      <input type="range" class="price-range" min="50" max="500" step="25"
+        [value]="priceMax()" (input)="setPrice(+$any($event.target).value)">
+      <div class="range-labels"><span>$50</span><span>$500</span></div>
+    </div>
+
+    <!-- Reset -->
+    <button class="btn-reset" (click)="reset()">Reset Filters</button>
+
+    <p class="total-count">{{ totalCount }} pieces found</p>
+  </div>
+
+</aside>

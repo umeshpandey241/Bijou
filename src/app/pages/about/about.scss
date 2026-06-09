@@ -1,0 +1,337 @@
+.about-page {
+  padding-top: 80px;
+
+  // ── Hero ──────────────────────────────────────────────────────────────────
+  .about-hero {
+    position: relative;
+    height: 70vh;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1400&q=80')
+        center/cover;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(44, 44, 44, 0.45);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #fff;
+
+      .hero-eyebrow {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 0.8rem;
+      }
+      .hero-title {
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        margin-bottom: 1rem;
+      }
+      .hero-sub {
+        font-family: 'Jost', sans-serif;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        letter-spacing: 0.06em;
+      }
+    }
+  }
+
+  // ── Shared ────────────────────────────────────────────────────────────────
+  .section-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #b8a060;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 500;
+    color: #2c2c2c;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.8rem;
+  }
+  .divider {
+    width: 36px;
+    height: 1px;
+    background: #b8a060;
+    margin-bottom: 0;
+  }
+  .py-6 {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  .body-text {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    color: #666;
+    line-height: 1.85;
+  }
+
+  .btn-bijou {
+    display: inline-block;
+    text-decoration: none;
+    border: 1px solid #2c2c2c;
+    color: #2c2c2c;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    padding: 0.75rem 2.2rem;
+    transition: all 0.25s;
+    &:hover {
+      background: #2c2c2c;
+      color: #fff;
+    }
+  }
+
+  // ── Mission ───────────────────────────────────────────────────────────────
+  .mission-section {
+    background: #fff;
+    padding: 6rem 0;
+
+    .mission-img-wrap {
+      position: relative;
+      img {
+        width: 100%;
+        display: block;
+      }
+      .img-accent {
+        position: absolute;
+        bottom: -16px;
+        right: -16px;
+        width: 60%;
+        height: 60%;
+        border: 2px solid #b8a060;
+        z-index: -1;
+      }
+    }
+  }
+
+  // ── Values ────────────────────────────────────────────────────────────────
+  .values-section {
+    background: #fafaf9;
+  }
+
+  .value-card {
+    padding: 2rem 1.5rem;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    height: 100%;
+    transition:
+      box-shadow 0.25s,
+      transform 0.25s;
+    text-align: center;
+
+    &:hover {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
+      transform: translateY(-4px);
+    }
+
+    .value-icon {
+      display: block;
+      font-size: 1.8rem;
+      color: #b8a060;
+      margin-bottom: 1rem;
+    }
+    .value-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2c2c2c;
+      margin-bottom: 0.6rem;
+    }
+    .value-desc {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      color: #888;
+      line-height: 1.7;
+      margin: 0;
+    }
+  }
+
+  // ── Timeline ──────────────────────────────────────────────────────────────
+  .timeline-section {
+    background: #fff;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #e8e8e8;
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: flex-start;
+      padding: 0 0 2rem;
+      position: relative;
+
+      &.right {
+        justify-content: flex-end;
+      }
+
+      .tl-content {
+        width: calc(50% - 24px);
+        background: #fafaf9;
+        border: 1px solid #f0f0f0;
+        padding: 1rem 1.2rem;
+
+        .tl-year {
+          font-size: 1.4rem;
+          font-weight: 500;
+          color: #b8a060;
+          display: block;
+          margin-bottom: 0.25rem;
+        }
+        .tl-event {
+          font-family: 'Jost', sans-serif;
+          font-size: 0.82rem;
+          color: #666;
+          line-height: 1.6;
+          margin: 0;
+        }
+      }
+
+      .tl-dot {
+        position: absolute;
+        left: 50%;
+        top: 1rem;
+        width: 10px;
+        height: 10px;
+        background: #b8a060;
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 576px) {
+      &::before {
+        left: 12px;
+      }
+      .timeline-item,
+      .timeline-item.right {
+        justify-content: flex-end;
+      }
+      .tl-content {
+        width: calc(100% - 36px);
+      }
+      .tl-dot {
+        left: 12px;
+      }
+    }
+  }
+
+  // ── Team ──────────────────────────────────────────────────────────────────
+  .team-section {
+    background: #fafaf9;
+  }
+
+  .team-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+
+    .team-img-wrap {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+      }
+    }
+    &:hover .team-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .team-info {
+      padding: 1.5rem;
+      .team-name {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #2c2c2c;
+        margin-bottom: 0.2rem;
+      }
+      .team-role {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        color: #b8a060;
+        text-transform: uppercase;
+        margin-bottom: 0.8rem;
+      }
+      .team-bio {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.8rem;
+        color: #888;
+        line-height: 1.7;
+        margin: 0;
+      }
+    }
+  }
+
+  // ── CTA Strip ─────────────────────────────────────────────────────────────
+  .cta-strip {
+    background: #2c2c2c;
+    color: #fff;
+    padding: 5rem 1rem;
+
+    .cta-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(184, 160, 96, 0.8);
+      margin-bottom: 0.5rem;
+    }
+    .cta-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+    .btn-cta {
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid #b8a060;
+      color: #b8a060;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      padding: 0.75rem 2.5rem;
+      transition: all 0.25s;
+      &:hover {
+        background: #b8a060;
+        color: #fff;
+      }
+    }
+  }
+}

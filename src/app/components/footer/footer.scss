@@ -1,0 +1,117 @@
+.bijou-footer {
+  background: #f5f3f0;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  font-family: 'Jost', sans-serif;
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.3rem;
+    color: #2c2c2c;
+    .brand-icon {
+      opacity: 0.65;
+      font-size: 0.95rem;
+    }
+  }
+
+  .footer-tagline {
+    font-size: 0.78rem;
+    color: #999;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+  }
+
+  .social-row {
+    display: flex;
+    gap: 0.9rem;
+    .social-link {
+      color: #aaa;
+      transition: color 0.2s;
+      &:hover {
+        color: #b8a060;
+      }
+    }
+  }
+
+  .footer-heading {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #2c2c2c;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .footer-link {
+    font-size: 0.78rem;
+    color: #999;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    &:hover {
+      color: #b8a060;
+    }
+  }
+
+  .footer-note {
+    font-size: 0.76rem;
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 0.7rem;
+  }
+
+  .newsletter-input {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.76rem;
+    font-family: 'Jost', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    &:focus {
+      border-color: #b8a060;
+    }
+  }
+
+  .btn-subscribe {
+    width: 100%;
+    background: #2c2c2c;
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.55rem;
+    cursor: pointer;
+    transition: background 0.22s;
+    &:hover {
+      background: #b8a060;
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    .copyright {
+      font-size: 0.72rem;
+      color: #bbb;
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+    .payment-txt {
+      font-size: 0.7rem;
+      color: #bbb;
+      letter-spacing: 0.07em;
+    }
+  }
+}

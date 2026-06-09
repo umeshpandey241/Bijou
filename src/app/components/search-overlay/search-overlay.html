@@ -1,0 +1,56 @@
+@if (searchSvc.isOpen()) {
+  <div class="search-overlay" (keydown)="onKeydown($event)">
+    <div class="search-backdrop" (click)="close()"></div>
+    <div class="search-panel">
+      <div class="search-bar">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607z"/>
+        </svg>
+        <input #searchInput type="text" class="search-input"
+          placeholder="Search jewelry, collections, styles…"
+          [ngModel]="searchSvc.query()"
+          (ngModelChange)="onSearch($event)"
+          autofocus>
+        @if (searchSvc.query()) {
+          <button class="clear-btn" (click)="onSearch('')">✕</button>
+        }
+      </div>
+
+      @if (searchSvc.query() && searchSvc.results().length === 0) {
+        <div class="no-results">
+          <p>No results for "<strong>{{ searchSvc.query() }}</strong>"</p>
+          <span>Try searching for necklaces, rings, gold, silver…</span>
+        </div>
+      }
+
+      @if (searchSvc.results().length > 0) {
+        <div class="search-results">
+          <p class="results-label">{{ searchSvc.results().length }} results</p>
+          <div class="results-grid">
+            @for (p of searchSvc.results(); track p.id) {
+              <a [routerLink]="['/products', p.slug]" class="result-item" (click)="close()">
+                <img [src]="p.image" [alt]="p.name" loading="lazy">
+                <div class="result-info">
+                  <p class="result-cat">{{ p.category }}</p>
+                  <p class="result-name">{{ p.name }}</p>
+                  <p class="result-price">${{ p.price }}</p>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      }
+
+      @if (!searchSvc.query()) {
+        <div class="search-hints">
+          <p class="hints-label">Popular Searches</p>
+          <div class="hint-tags">
+            @for (tag of ['Gold Necklace','Diamond Earrings','Rings','Bracelets','Pearl','Minimal']; track tag) {
+              <button class="hint-tag" (click)="onSearch(tag)">{{ tag }}</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

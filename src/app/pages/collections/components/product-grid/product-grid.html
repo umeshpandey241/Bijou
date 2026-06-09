@@ -1,0 +1,63 @@
+<div class="product-grid" [class.list-view]="viewMode === 'list'">
+  @if (products.length === 0) {
+    <div class="empty-state">
+      <p>No products match your filters.</p>
+      <span>Try adjusting your search or category.</span>
+    </div>
+  }
+
+  @for (p of products; track p.id) {
+    <div class="grid-card" [class.list-card]="viewMode === 'list'">
+
+      <!-- Image -->
+      <div class="card-img-wrap">
+        <a [routerLink]="['/products', p.slug]">
+          <img [src]="p.image" [alt]="p.name" loading="lazy" class="card-img">
+        </a>
+
+        @if (p.badge) {
+          <span class="card-badge" [class.sale]="p.isSale">{{ p.badge }}</span>
+        }
+
+        <div class="card-overlay-actions">
+          <button class="oa-btn" title="Quick View" (click)="quickView.emit(p)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+              <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+            </svg>
+          </button>
+          <button class="oa-btn oa-wish" [class.active]="wishlistIds.includes(p.id)" title="Wishlist" (click)="toggleWish.emit(p)">
+            {{ wishlistIds.includes(p.id) ? '♥' : '♡' }}
+          </button>
+          <button class="oa-btn" title="Add to Cart" (click)="addCart.emit(p)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="card-info">
+        <p class="card-cat">{{ p.category }}</p>
+        <h6 class="card-name">
+          <a [routerLink]="['/products', p.slug]">{{ p.name }}</a>
+        </h6>
+        <div class="card-stars">
+          @for (s of getStars(p.rating); track $index) {
+            <span class="star" [class.filled]="s === 1">★</span>
+          }
+          <span class="rc">({{ p.reviewCount }})</span>
+        </div>
+        @if (viewMode === 'list') {
+          <p class="card-desc">{{ p.description }}</p>
+        }
+        <div class="card-price">
+          @if (p.originalPrice) { <span class="price-old">${{ p.originalPrice }}</span> }
+          <span class="price-now">${{ p.price }}</span>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

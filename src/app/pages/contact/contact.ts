@@ -13,23 +13,31 @@ import { ContactForm, StoreLocation } from '../../core/models/contact.model';
 export class Contact implements OnInit {
   private contactService = inject(ContactService);
 
-  locations  = signal<StoreLocation[]>([]);
+  locations = signal<StoreLocation[]>([]);
   submitting = signal(false);
-  submitted  = signal(false);
-  error      = signal('');
+  submitted = signal(false);
+  error = signal('');
 
   form: ContactForm = {
-    firstName: '', lastName: '', email: '',
-    phone: '', subject: '', message: '',
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: '',
   };
 
   subjects = [
-    'General Enquiry', 'Order Status', 'Returns & Exchanges',
-    'Product Question', 'Custom Order', 'Press & Partnerships',
+    'General Enquiry',
+    'Order Status',
+    'Returns & Exchanges',
+    'Product Question',
+    'Custom Order',
+    'Press & Partnerships',
   ];
 
   ngOnInit(): void {
-    this.contactService.getStoreLocations().subscribe(d => this.locations.set(d));
+    this.contactService.getStoreLocations().subscribe((d) => this.locations.set(d));
   }
 
   onSubmit(): void {

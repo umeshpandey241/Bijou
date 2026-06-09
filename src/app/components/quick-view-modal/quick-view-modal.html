@@ -1,0 +1,50 @@
+@if (isOpen() && product(); as p) {
+  <div class="qv-overlay" (click)="close()">
+    <div class="qv-modal" (click)="$event.stopPropagation()">
+
+      <button class="qv-close" (click)="close()">✕</button>
+
+      <div class="qv-grid">
+        <div class="qv-img-col">
+          <img [src]="p.image" [alt]="p.name" loading="lazy">
+          @if (p.badge) {
+            <span class="qv-badge" [class.sale]="p.isSale">{{ p.badge }}</span>
+          }
+        </div>
+
+        <div class="qv-info-col">
+          <p class="qv-category">{{ p.category }}</p>
+          <h3 class="qv-name">{{ p.name }}</h3>
+
+          <div class="qv-stars mb-2">
+            @for (s of [1,2,3,4,5]; track s) {
+              <span class="star" [class.filled]="s <= p.rating">★</span>
+            }
+            <span class="rc">({{ p.reviewCount }})</span>
+          </div>
+
+          <div class="qv-price mb-3">
+            @if (p.originalPrice) { <span class="price-old">${{ p.originalPrice }}</span> }
+            <span class="price-now">${{ p.price }}</span>
+          </div>
+
+          <p class="qv-desc">{{ p.description }}</p>
+
+          <div class="qv-actions mt-4">
+            <button class="btn-qv-cart" (click)="addToCart()" [class.added]="addedToCart()">
+              @if (addedToCart()) { ✓ Added } @else { Add to Cart }
+            </button>
+            <button class="btn-qv-wish" (click)="toggleWishlist()" [class.wishlisted]="wishSvc.isWishlisted(p.id)">
+              {{ wishSvc.isWishlisted(p.id) ? '♥' : '♡' }}
+            </button>
+          </div>
+
+          <a [routerLink]="['/products', p.slug]" class="view-full-link" (click)="close()">
+            View Full Details →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+}

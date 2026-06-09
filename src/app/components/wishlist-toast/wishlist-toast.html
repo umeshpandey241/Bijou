@@ -1,0 +1,6 @@
+@if (visible()) {
+  <div class="wishlist-toast">
+    <span class="toast-icon">{{ message().includes('removed') ? '♡' : '♥' }}</span>
+    <span class="toast-msg">{{ message() }}</span>
+  </div>
+}

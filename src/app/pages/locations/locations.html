@@ -1,0 +1,143 @@
+<div class="locations-page">
+  <!-- Hero -->
+  <section class="locations-hero">
+    <div class="hero-content text-center">
+      <p class="hero-eyebrow">Find Us</p>
+      <h1 class="hero-title">Our Boutiques</h1>
+      <p class="hero-sub">Three destinations. One vision of beauty.</p>
+    </div>
+  </section>
+
+  <!-- Map Banner -->
+  <section class="map-banner">
+    <div class="map-dots-row">
+      @for (store of stores(); track store.id) {
+        <div class="map-dot-item">
+          <div class="dot-pulse"></div>
+          <p class="dot-city">{{ store.city }}</p>
+        </div>
+      }
+    </div>
+    <p class="map-tagline">New York · London · Paris</p>
+  </section>
+
+  <!-- Store Cards -->
+  <section class="stores-section py-5">
+    <div class="container">
+      <div class="row justify-content-center mb-5">
+        <div class="col-md-8 text-center">
+          <p class="section-eyebrow">Our Locations</p>
+          <h2 class="section-title">Visit Us In Person</h2>
+          <div class="divider mx-auto mb-3"></div>
+          <p class="section-body">
+            Each boutique is designed to be a serene space for discovery. Our staff are trained
+            gemologists and stylists, here to guide you to pieces that truly speak to you.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        @for (store of stores(); track store.id) {
+          <div class="col-md-4">
+            <app-store-card [store]="store" />
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="experience-section py-6">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="exp-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1588117260148-b47818741c74?auto=format&fit=crop&w=800&q=80"
+              alt="Bijou boutique"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="col-lg-6 offset-lg-1">
+          <p class="section-eyebrow">The Bijou Experience</p>
+          <h2 class="section-title">More Than a Store</h2>
+          <div class="divider mb-4"></div>
+          <div class="exp-features">
+            @for (
+              feat of [
+                [
+                  '✦',
+                  'Complimentary Styling',
+                  'Our stylists help you find pieces that complement your personal aesthetic.',
+                ],
+                [
+                  '◇',
+                  'Custom Engraving',
+                  'Personalise any piece with a name, date or message in-store.',
+                ],
+                [
+                  '○',
+                  'Ring Sizing Service',
+                  'Free sizing and resizing on all rings — usually same day.',
+                ],
+                [
+                  '△',
+                  'Gift Wrapping',
+                  'Every purchase gift-wrapped in our signature packaging at no charge.',
+                ],
+              ];
+              track feat[0]
+            ) {
+              <div class="exp-feat">
+                <span class="feat-icon">{{ feat[0] }}</span>
+                <div>
+                  <h6 class="feat-title">{{ feat[1] }}</h6>
+                  <p class="feat-desc">{{ feat[2] }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section py-5 bg-light">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-7 text-center">
+          <p class="section-eyebrow">Questions</p>
+          <h2 class="section-title">Store FAQs</h2>
+          <div class="divider mx-auto"></div>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          @for (faq of faqs(); track $index; let i = $index) {
+            <div class="faq-item" [class.open]="faq.open">
+              <button class="faq-q" (click)="toggleFaq(i)">
+                {{ faq.q }}
+                <span class="faq-icon">{{ faq.open ? '−' : '+' }}</span>
+              </button>
+              <div class="faq-a">{{ faq.a }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip text-center py-5">
+    <div class="container">
+      <p class="section-eyebrow">Can't Make It In?</p>
+      <h2 class="cta-title">Shop Online Anytime</h2>
+      <div class="cta-btns mt-4">
+        <a routerLink="/collections" class="btn-cta-primary">Browse Collections</a>
+        <a routerLink="/contact" class="btn-cta-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</div>

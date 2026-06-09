@@ -1,0 +1,207 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+
+  @media (max-width: 1199px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 575px) {
+    grid-template-columns: 1fr;
+  }
+
+  &.list-view {
+    grid-template-columns: 1fr;
+    .list-card {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 0;
+      @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+      }
+
+      .card-img-wrap {
+        aspect-ratio: unset;
+        height: 200px;
+      }
+      .card-info {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .card-desc {
+        display: block !important;
+      }
+    }
+  }
+
+  .empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem;
+    p {
+      font-size: 1.3rem;
+      color: #aaa;
+      margin-bottom: 0.4rem;
+    }
+    span {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+  }
+
+  .grid-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    transition: box-shadow 0.25s;
+    &:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: #f5f3f0;
+
+      .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s ease;
+      }
+
+      .card-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #2c2c2c;
+        color: #fff;
+        font-family: 'Jost', sans-serif;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        padding: 3px 8px;
+        text-transform: uppercase;
+        z-index: 1;
+        &.sale {
+          background: #b8a060;
+        }
+      }
+
+      .card-overlay-actions {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        opacity: 0;
+        transform: translateX(8px);
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+
+        .oa-btn {
+          width: 34px;
+          height: 34px;
+          background: rgba(255, 255, 255, 0.92);
+          border: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          color: #555;
+          font-size: 0.9rem;
+          transition: all 0.18s;
+          &:hover {
+            background: #2c2c2c;
+            color: #fff;
+          }
+          &.oa-wish.active {
+            color: #b8a060;
+          }
+          &.oa-wish:hover {
+            background: #b8a060;
+            color: #fff;
+          }
+        }
+      }
+
+      &:hover {
+        .card-img {
+          transform: scale(1.05);
+        }
+        .card-overlay-actions {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    }
+
+    .card-info {
+      padding: 1rem;
+
+      .card-cat {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #bbb;
+        margin-bottom: 0.2rem;
+      }
+      .card-name {
+        font-size: 1rem;
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+        a {
+          color: #2c2c2c;
+          text-decoration: none;
+          &:hover {
+            color: #b8a060;
+          }
+        }
+      }
+      .card-stars {
+        .star {
+          color: #e0e0e0;
+          font-size: 0.72rem;
+          &.filled {
+            color: #b8a060;
+          }
+        }
+        .rc {
+          font-family: 'Jost', sans-serif;
+          font-size: 0.68rem;
+          color: #bbb;
+          margin-left: 3px;
+        }
+      }
+      .card-desc {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.78rem;
+        color: #888;
+        line-height: 1.6;
+        display: none;
+        margin: 0.5rem 0;
+      }
+      .card-price {
+        margin-top: 0.4rem;
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        .price-old {
+          font-size: 0.78rem;
+          color: #bbb;
+          text-decoration: line-through;
+        }
+        .price-now {
+          font-size: 1.05rem;
+          font-weight: 500;
+          color: #2c2c2c;
+        }
+      }
+    }
+  }
+}

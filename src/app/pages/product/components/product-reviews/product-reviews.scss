@@ -1,0 +1,130 @@
+.reviews-section {
+  font-family: 'Jost', sans-serif;
+  padding: 3rem 0;
+  border-top: 1px solid #f0f0f0;
+
+  .reviews-title {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #2c2c2c;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+  }
+
+  .reviews-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+
+    .avg-rating {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: #fafaf9;
+      border: 1px solid #f0f0f0;
+
+      .big-score {
+        font-size: 3rem;
+        font-weight: 500;
+        color: #2c2c2c;
+        line-height: 1;
+        span {
+          font-size: 1.2rem;
+          color: #aaa;
+        }
+      }
+    }
+  }
+
+  .star-row {
+    .star {
+      color: #e0e0e0;
+      font-size: 1rem;
+      &.filled {
+        color: #b8a060;
+      }
+    }
+  }
+
+  .based-on {
+    font-size: 0.72rem;
+    color: #aaa;
+    margin: 0.2rem 0 0;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    padding: 1.5rem;
+    border: 1px solid #f0f0f0;
+    background: #fff;
+    transition: box-shadow 0.25s;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+
+      .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .reviewer-name {
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: #2c2c2c;
+        margin: 0 0 2px;
+      }
+    }
+
+    .star-row-sm .star-sm {
+      color: #e0e0e0;
+      font-size: 0.8rem;
+      &.filled {
+        color: #b8a060;
+      }
+    }
+
+    .verified-badge {
+      font-size: 0.65rem;
+      color: #3a7d44;
+      background: #eaf5ea;
+      padding: 2px 7px;
+      letter-spacing: 0.06em;
+    }
+
+    .review-date {
+      font-size: 0.72rem;
+      color: #bbb;
+    }
+
+    .review-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #2c2c2c;
+      margin-bottom: 0.4rem;
+    }
+
+    .review-body {
+      font-size: 0.83rem;
+      color: #666;
+      line-height: 1.75;
+      margin: 0;
+    }
+  }
+}

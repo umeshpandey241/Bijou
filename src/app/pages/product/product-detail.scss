@@ -1,0 +1,47 @@
+.product-page {
+  padding-top: 80px; // offset fixed navbar
+  min-height: 60vh;
+
+  .page-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+
+    .loader-ring {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #f0f0f0;
+      border-top-color: #b8a060;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+
+  .not-found {
+    h2 {
+      color: #2c2c2c;
+    }
+    .btn-back {
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid #2c2c2c;
+      color: #2c2c2c;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      padding: 0.7rem 2rem;
+      transition: all 0.2s;
+      &:hover {
+        background: #2c2c2c;
+        color: #fff;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

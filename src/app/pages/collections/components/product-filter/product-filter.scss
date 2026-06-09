@@ -1,0 +1,84 @@
+.filter-panel {
+  font-family: 'Jost', sans-serif;
+
+  .mobile-filter-toggle {
+    display: flex; align-items: center; gap: 0.5rem;
+    width: 100%; background: none; border: 1px solid #e0e0e0;
+    font-family: 'Jost', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.08em; padding: 0.65rem 1rem; cursor: pointer;
+    color: #555; margin-bottom: 0.5rem;
+    justify-content: space-between;
+    &:hover { border-color: #b8a060; color: #b8a060; }
+  }
+
+  .filter-body {
+    @media (max-width: 991px) {
+      display: none;
+      &.mobile-visible { display: block; }
+    }
+  }
+
+  .filter-section {
+    padding: 1.2rem 0; border-bottom: 1px solid #f0f0f0;
+    &:first-child { padding-top: 0; }
+  }
+
+  .filter-heading {
+    display: block; font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: #999; margin-bottom: 0.8rem;
+    .price-val { color: #b8a060; font-weight: 500; }
+  }
+
+  .search-wrap {
+    .filter-search {
+      width: 100%; border: 1px solid #e8e8e8; padding: 0.5rem 0.7rem;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem; color: #2c2c2c;
+      outline: none; border-radius: 0;
+      &:focus { border-color: #b8a060; }
+      &::placeholder { color: #ccc; }
+    }
+  }
+
+  .cat-list, .sort-list {
+    display: flex; flex-direction: column; gap: 0.25rem;
+
+    .cat-btn, .sort-btn {
+      background: none; border: none; text-align: left;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem;
+      color: #888; padding: 0.35rem 0.6rem; cursor: pointer;
+      border-left: 2px solid transparent; transition: all 0.18s;
+
+      &:hover { color: #2c2c2c; border-left-color: #e0e0e0; }
+      &.active { color: #b8a060; border-left-color: #b8a060; font-weight: 500; }
+    }
+  }
+
+  .price-range {
+    width: 100%; appearance: none;
+    height: 2px; background: #e0e0e0; outline: none; cursor: pointer;
+    background: linear-gradient(to right, #b8a060 0%, #b8a060 var(--pct, 100%), #e0e0e0 var(--pct, 100%));
+
+    &::-webkit-slider-thumb {
+      appearance: none; width: 14px; height: 14px;
+      border-radius: 50%; background: #b8a060; cursor: pointer;
+    }
+  }
+
+  .range-labels {
+    display: flex; justify-content: space-between;
+    font-size: 0.68rem; color: #bbb; margin-top: 0.4rem;
+  }
+
+  .btn-reset {
+    width: 100%; background: none; border: 1px solid #e0e0e0;
+    font-family: 'Jost', sans-serif; font-size: 0.74rem;
+    letter-spacing: 0.1em; color: #999; padding: 0.55rem;
+    cursor: pointer; margin-top: 1rem; transition: all 0.2s;
+    &:hover { border-color: #2c2c2c; color: #2c2c2c; }
+  }
+
+  .total-count {
+    font-size: 0.7rem; color: #bbb; letter-spacing: 0.06em;
+    text-align: center; margin-top: 0.8rem;
+  }
+}

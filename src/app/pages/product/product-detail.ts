@@ -3,11 +3,11 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductsService } from '../../core/services/products';
 import { ProductDetail } from '../../core/models/product.model';
-import { switchMap } from 'rxjs/operators';
 import { ProductGallery } from './components/product-gallery/product-gallery';
 import { ProductInfo } from './components/product-info/product-info';
 import { ProductReviews } from './components/product-reviews/product-reviews';
 import { RelatedProducts } from './components/related-products/related-products';
+import { switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-product-detail',

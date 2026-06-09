@@ -1,0 +1,331 @@
+.product-info {
+  font-family: 'Jost', sans-serif;
+
+  .breadcrumb-nav {
+    font-size: 0.73rem;
+    letter-spacing: 0.05em;
+    color: #aaa;
+    .breadcrumb-link {
+      cursor: pointer;
+      &:hover {
+        color: #b8a060;
+      }
+    }
+    .sep {
+      margin: 0 0.4rem;
+    }
+    .breadcrumb-current {
+      color: #555;
+    }
+  }
+
+  .cat-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b8a060;
+    background: rgba(184, 160, 96, 0.1);
+    padding: 3px 10px;
+  }
+
+  .badge-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: #2c2c2c;
+    color: #fff;
+    padding: 3px 9px;
+    &.sale {
+      background: #b8a060;
+    }
+  }
+
+  .product-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #2c2c2c;
+    margin-bottom: 0.6rem;
+  }
+
+  .star-row {
+    .star {
+      color: #e0e0e0;
+      font-size: 0.9rem;
+      &.filled {
+        color: #b8a060;
+      }
+    }
+  }
+
+  .review-link {
+    font-size: 0.75rem;
+    color: #aaa;
+    text-decoration: underline;
+    cursor: pointer;
+    &:hover {
+      color: #b8a060;
+    }
+  }
+
+  .sku-txt {
+    font-size: 0.72rem;
+    color: #ccc;
+    margin-left: auto;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    .price-old {
+      font-size: 1rem;
+      color: #c0c0c0;
+      text-decoration: line-through;
+    }
+    .price-now {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #2c2c2c;
+    }
+    .save-badge {
+      font-size: 0.72rem;
+      background: #eaf5ea;
+      color: #3a7d44;
+      padding: 3px 10px;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  .product-description {
+    font-size: 0.88rem;
+    color: #666;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+  }
+
+  .divider {
+    height: 1px;
+    background: #eee;
+  }
+
+  .option-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 0.6rem;
+    .option-selected {
+      color: #2c2c2c;
+      font-weight: 500;
+      margin-left: 0.3rem;
+    }
+  }
+
+  .color-swatches {
+    display: flex;
+    gap: 0.5rem;
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #ddd;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+      &.active {
+        box-shadow: 0 0 0 2px #b8a060;
+      }
+    }
+  }
+
+  .size-grid {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    .size-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #ddd;
+      background: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      &:hover {
+        border-color: #b8a060;
+      }
+      &.active {
+        border-color: #2c2c2c;
+        background: #2c2c2c;
+        color: #fff;
+      }
+    }
+  }
+
+  .buy-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid #e0e0e0;
+
+      .qty-btn {
+        background: none;
+        border: none;
+        width: 38px;
+        height: 48px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        color: #555;
+        transition: background 0.2s;
+        &:hover:not(:disabled) {
+          background: #f5f3f0;
+        }
+        &:disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
+      }
+
+      .qty-val {
+        width: 38px;
+        text-align: center;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #2c2c2c;
+      }
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      height: 48px;
+      background: #2c2c2c;
+      color: #fff;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition:
+        background 0.25s,
+        transform 0.15s;
+
+      &:hover {
+        background: #b8a060;
+      }
+      &.added {
+        background: #3a7d44;
+      }
+    }
+
+    .btn-wishlist {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #e0e0e0;
+      background: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #888;
+      transition: all 0.2s;
+      &:hover {
+        border-color: #b8a060;
+        color: #b8a060;
+      }
+    }
+  }
+
+  .stock-msg {
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    &.in-stock {
+      color: #3a7d44;
+    }
+    &.out-of-stock {
+      color: #c0392b;
+    }
+  }
+
+  .info-tabs {
+    .tab-headers {
+      display: flex;
+      border-bottom: 1px solid #eee;
+      gap: 0;
+
+      .tab-header {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        font-family: 'Jost', sans-serif;
+        font-size: 0.76rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #aaa;
+        padding: 0.7rem 1.2rem;
+        cursor: pointer;
+        margin-bottom: -1px;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+
+        &.active {
+          color: #2c2c2c;
+          border-bottom-color: #b8a060;
+        }
+        &:hover:not(.active) {
+          color: #666;
+        }
+      }
+    }
+
+    .tab-body {
+      padding: 1.5rem 0;
+    }
+
+    .spec-list {
+      .spec-row {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 0.5rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid #f5f5f5;
+        dt {
+          font-size: 0.72rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #aaa;
+        }
+        dd {
+          font-size: 0.82rem;
+          color: #555;
+          margin: 0;
+        }
+      }
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      li {
+        font-size: 0.82rem;
+        color: #666;
+        padding: 0.35rem 0;
+        padding-left: 1.2rem;
+        position: relative;
+        &::before {
+          content: '—';
+          position: absolute;
+          left: 0;
+          color: #b8a060;
+        }
+      }
+    }
+  }
+}

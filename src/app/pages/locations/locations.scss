@@ -1,0 +1,250 @@
+.locations-page {
+  padding-top: 80px;
+  .py-6 {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  .bg-light {
+    background: #fafaf9 !important;
+  }
+
+  // ── Hero ──────────────────────────────────────────────────────────────────
+  .locations-hero {
+    background: linear-gradient(160deg, #2c2c2c 0%, #3d3530 100%);
+    padding: 6rem 1rem 5rem;
+    color: #fff;
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(184, 160, 96, 0.8);
+      margin-bottom: 0.8rem;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .hero-sub {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.08em;
+    }
+  }
+
+  // ── Map Banner ────────────────────────────────────────────────────────────
+  .map-banner {
+    background: #b8a060;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+
+    .map-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      @media (max-width: 480px) {
+        gap: 2rem;
+      }
+    }
+    .map-dot-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .dot-pulse {
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .dot-city {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0;
+    }
+    .map-tagline {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.12em;
+      margin: 0;
+    }
+  }
+
+  // ── Shared ────────────────────────────────────────────────────────────────
+  .section-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #b8a060;
+    margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 500;
+    color: #2c2c2c;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.8rem;
+  }
+  .section-body {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.86rem;
+    color: #888;
+    line-height: 1.85;
+  }
+  .divider {
+    width: 36px;
+    height: 1px;
+    background: #b8a060;
+  }
+
+  // ── Experience ────────────────────────────────────────────────────────────
+  .experience-section {
+    background: #fff;
+  }
+  .exp-img-wrap {
+    img {
+      width: 100%;
+      display: block;
+    }
+  }
+  .exp-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .exp-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    .feat-icon {
+      font-size: 1.1rem;
+      color: #b8a060;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .feat-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2c2c2c;
+      margin-bottom: 0.2rem;
+    }
+    .feat-desc {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      color: #999;
+      margin: 0;
+      line-height: 1.65;
+    }
+  }
+
+  // ── FAQ ───────────────────────────────────────────────────────────────────
+  .faq-item {
+    border-bottom: 1px solid #e8e8e8;
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      color: #2c2c2c;
+      padding: 1.1rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      .faq-icon {
+        font-size: 1.2rem;
+        color: #b8a060;
+        flex-shrink: 0;
+      }
+    }
+    .faq-a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.75;
+      max-height: 0;
+      overflow: hidden;
+      transition:
+        max-height 0.35s ease,
+        padding 0.3s;
+    }
+    &.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 1rem;
+    }
+  }
+
+  // ── CTA ───────────────────────────────────────────────────────────────────
+  .cta-strip {
+    background: #f5f3f0;
+  }
+  .cta-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 500;
+    color: #2c2c2c;
+  }
+  .cta-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-cta-primary {
+    display: inline-block;
+    text-decoration: none;
+    background: #2c2c2c;
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    padding: 0.75rem 2rem;
+    transition: background 0.22s;
+    &:hover {
+      background: #b8a060;
+      color: #fff;
+    }
+  }
+  .btn-cta-secondary {
+    display: inline-block;
+    text-decoration: none;
+    border: 1px solid #2c2c2c;
+    color: #2c2c2c;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    padding: 0.75rem 2rem;
+    transition: all 0.22s;
+    &:hover {
+      background: #2c2c2c;
+      color: #fff;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.1);
+  }
+}

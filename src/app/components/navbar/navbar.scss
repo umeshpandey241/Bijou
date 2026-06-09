@@ -1,0 +1,218 @@
+.bijou-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 1.1rem 0;
+  transition:
+    padding 0.35s ease,
+    box-shadow 0.35s ease;
+
+  &.scrolled {
+    padding: 0.65rem 0;
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.07);
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: #2c2c2c;
+
+    font-size: 1.45rem;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+
+    .brand-icon {
+      font-size: 0.9rem;
+      opacity: 0.65;
+    }
+  }
+
+  .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0;
+
+    .nav-link {
+      display: block;
+      color: #666;
+      text-decoration: none;
+      font-family: 'Jost', 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 0.4rem 1rem;
+      position: relative;
+      transition: color 0.22s;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 50%;
+        right: 50%;
+        height: 1px;
+        background: #b8a060;
+        transition:
+          left 0.3s ease,
+          right 0.3s ease;
+      }
+
+      &:hover,
+      &.active {
+        color: #2c2c2c;
+        &::after {
+          left: 1rem;
+          right: 1rem;
+        }
+      }
+    }
+  }
+
+  .navbar-actions {
+    .action-btn {
+      color: #666;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      &:hover {
+        color: #2c2c2c;
+      }
+    }
+
+    .cart-btn {
+      position: relative;
+      .cart-badge {
+        position: absolute;
+        top: -7px;
+        right: -9px;
+        background: #b8a060;
+        color: #fff;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        font-size: 0.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .mobile-toggle {
+      background: none;
+      border: none;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+
+      span {
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background: #2c2c2c;
+        transition: transform 0.25s;
+      }
+    }
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0 1.2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+    .mobile-link {
+      text-decoration: none;
+      color: #555;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      padding: 0.7rem 1.2rem;
+      transition:
+        color 0.2s,
+        background 0.2s;
+
+      &:hover,
+      &.active {
+        color: #b8a060;
+        background: rgba(184, 160, 96, 0.05);
+      }
+    }
+  }
+}
+
+.action-icon-btn {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  transition: color 0.2s;
+  &:hover {
+    color: #2c2c2c;
+  }
+}
+
+.action-text-btn {
+  color: #666;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+  &:hover {
+    color: #2c2c2c;
+  }
+}
+
+.action-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  background: #b8a060;
+  color: #fff;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 0.6rem;
+  font-family: 'Jost', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: badgePop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

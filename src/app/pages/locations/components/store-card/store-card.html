@@ -1,0 +1,45 @@
+<div class="store-card" [class.expanded]="expanded">
+  <div class="store-header" (click)="expanded = !expanded">
+    <div class="store-city-wrap">
+      <span class="store-flag">📍</span>
+      <div>
+        <h3 class="store-city">{{ store.city }}</h3>
+        <p class="store-address-short">{{ store.address.split(',')[1]?.trim() }}</p>
+      </div>
+    </div>
+    <span class="expand-icon">{{ expanded ? '−' : '+' }}</span>
+  </div>
+
+  <div class="store-body">
+    <div class="store-details">
+      <div class="detail-row">
+        <span class="detail-icon">📌</span>
+        <p>{{ store.address }}</p>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">📞</span>
+        <a [href]="'tel:' + store.phone">{{ store.phone }}</a>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">✉</span>
+        <a [href]="'mailto:' + store.email">{{ store.email }}</a>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">🕐</span>
+        <div class="hours-list">
+          @for (h of store.hours; track h) {
+            <p>{{ h }}</p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <a [href]="store.mapUrl" target="_blank" rel="noopener" class="btn-map">
+      View on Map
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+        <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+      </svg>
+    </a>
+  </div>
+</div>

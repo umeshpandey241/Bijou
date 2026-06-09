@@ -1,0 +1,276 @@
+.contact-page {
+  padding-top: 80px;
+
+  .py-6 {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  // ── Hero ──────────────────────────────────────────────────────────────────
+  .contact-hero {
+    background: linear-gradient(135deg, #f5f3f0 0%, #eee8e0 100%);
+    padding: 6rem 1rem 5rem;
+    text-align: center;
+
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #b8a060;
+      margin-bottom: 0.8rem;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #2c2c2c;
+      margin-bottom: 1rem;
+    }
+    .hero-sub {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: #888;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  // ── Shared ────────────────────────────────────────────────────────────────
+  .section-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #b8a060;
+    margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 500;
+    color: #2c2c2c;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.8rem;
+  }
+  .section-title-sm {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #2c2c2c;
+  }
+  .divider {
+    width: 36px;
+    height: 1px;
+    background: #b8a060;
+  }
+
+  // ── Success Box ───────────────────────────────────────────────────────────
+  .success-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #eaf5ea;
+    border-left: 3px solid #3a7d44;
+
+    .success-icon {
+      font-size: 1.4rem;
+      color: #3a7d44;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    h5 {
+      font-size: 1.1rem;
+      color: #2c2c2c;
+      margin-bottom: 0.3rem;
+    }
+    p {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      color: #555;
+      margin: 0;
+    }
+  }
+
+  // ── Form ──────────────────────────────────────────────────────────────────
+  .form-label-bijou {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.4rem;
+    span {
+      color: #b8a060;
+    }
+  }
+
+  .input-bijou {
+    width: 100%;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    background: #fff;
+    padding: 0.65rem 0.85rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.84rem;
+    color: #2c2c2c;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+
+    &::placeholder {
+      color: #ccc;
+    }
+    &:focus {
+      border-color: #b8a060;
+    }
+  }
+
+  textarea.input-bijou {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  .error-msg {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    color: #c0392b;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-submit {
+    background: #2c2c2c;
+    color: #fff;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    padding: 0.8rem 2.5rem;
+    cursor: pointer;
+    transition: background 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover:not(:disabled) {
+      background: #b8a060;
+    }
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+  }
+
+  // ── Info Block ────────────────────────────────────────────────────────────
+  .info-block {
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0f0f0;
+
+      .info-icon {
+        font-size: 1.1rem;
+        color: #b8a060;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .info-label {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #bbb;
+        margin-bottom: 0.2rem;
+      }
+      .info-value {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.85rem;
+        color: #555;
+        text-decoration: none;
+        display: block;
+        &:hover {
+          color: #b8a060;
+        }
+      }
+    }
+  }
+
+  // ── Locations ─────────────────────────────────────────────────────────────
+  .locations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .location-card {
+    border: 1px solid #f0f0f0;
+    padding: 1.25rem 1.25rem 1rem;
+    transition: box-shadow 0.25s;
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .loc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      .loc-city {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #2c2c2c;
+        margin: 0;
+      }
+      .map-link {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.72rem;
+        color: #b8a060;
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .loc-address {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 0.3rem;
+    }
+    .loc-link {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      color: #888;
+      text-decoration: none;
+      &:hover {
+        color: #b8a060;
+      }
+    }
+    .hour-line {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.76rem;
+      color: #aaa;
+      margin: 0;
+      line-height: 1.7;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

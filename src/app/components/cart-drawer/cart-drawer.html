@@ -1,0 +1,56 @@
+<!-- Backdrop -->
+@if (isOpen()) {
+  <div class="drawer-backdrop" (click)="close()"></div>
+}
+
+<!-- Drawer Panel -->
+<div class="cart-drawer" [class.open]="isOpen()">
+  <div class="drawer-header">
+    <h5 class="drawer-title">Your Cart <span class="count-badge">{{ cartSvc.itemCount() }}</span></h5>
+    <button class="close-btn" (click)="close()" aria-label="Close">✕</button>
+  </div>
+
+  <div class="drawer-body">
+    @if (cartSvc.cartItems().length === 0) {
+      <div class="empty-cart">
+        <div class="empty-icon">🛍</div>
+        <p>Your cart is empty</p>
+        <a routerLink="/collections" class="btn-shop" (click)="close()">Start Shopping</a>
+      </div>
+    } @else {
+      <div class="cart-list">
+        @for (item of cartSvc.cartItems(); track item.product.id) {
+          <div class="cart-item">
+            <img [src]="item.product.image" [alt]="item.product.name" class="item-img">
+            <div class="item-details">
+              <p class="item-name">{{ item.product.name }}</p>
+              @if (item.selectedSize) { <p class="item-meta">Size: {{ item.selectedSize }}</p> }
+              @if (item.selectedColor) { <p class="item-meta">Color: {{ item.selectedColor }}</p> }
+              <div class="item-qty-row">
+                <div class="mini-qty">
+                  <button (click)="cartSvc.updateQty(item.product.id, item.quantity - 1)">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button (click)="cartSvc.updateQty(item.product.id, item.quantity + 1)">+</button>
+                </div>
+                <span class="item-price">${{ item.product.price * item.quantity }}</span>
+              </div>
+            </div>
+            <button class="remove-btn" (click)="cartSvc.removeItem(item.product.id)" title="Remove">✕</button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (cartSvc.cartItems().length > 0) {
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span class="subtotal-amount">${{ cartSvc.totalPrice() }}</span>
+      </div>
+      <p class="shipping-note">Shipping & taxes calculated at checkout</p>
+      <button class="btn-checkout">Proceed to Checkout</button>
+      <button class="btn-continue" (click)="close()">Continue Shopping</button>
+    </div>
+  }
+</div>
