@@ -1,43 +1,42 @@
-import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ProductsService } from '../../core/services/products';
-import { ProductDetail } from '../../core/models/product.model';
-import { ProductGallery } from './components/product-gallery/product-gallery';
-import { ProductInfo } from './components/product-info/product-info';
-import { ProductReviews } from './components/product-reviews/product-reviews';
-import { RelatedProducts } from './components/related-products/related-products';
-import { switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [CommonModule, RouterLink, ProductGallery, ProductInfo, ProductReviews, RelatedProducts],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.scss',
 })
 export class ProductDetailPage implements OnInit {
-  private route = inject(ActivatedRoute);
-  private svc = inject(ProductsService);
+  product: any = null;
+  isLoading = true;
+  notFound = false;
 
-  product = signal<ProductDetail | null>(null);
-  isLoading = signal(true);
-  notFound = signal(false);
+  constructor(
+    private route: ActivatedRoute,
+    private productService: ProductsService,
+  ) {}
 
   ngOnInit(): void {
-    this.route.paramMap
-      .pipe(
-        switchMap((params) => {
-          const slug = params.get('slug') ?? '';
-          return this.svc.getProductBySlug(slug);
-        }),
-      )
-      .subscribe((product) => {
-        this.isLoading.set(false);
-        if (product) {
-          this.product.set(product);
-        } else {
-          this.notFound.set(true);
-        }
+    const slug = this.route.snapshot.paramMap.get('slug');
+
+    if (slug) {
+      this.productService.getProductBySlug(slug).subscribe({
+        next: (data) => {
+          this.isLoading = false;
+
+          if (data) {
+            this.product = data;
+          } else {
+            this.notFound = true;
+          }
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.notFound = true;
+          console.error(err);
+        },
       });
+    }
   }
 }
